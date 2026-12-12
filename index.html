@@ -89,6 +89,12 @@
   #hero .mist{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
   #hero .mist i{position:absolute;top:-10%;bottom:-10%;width:62%;background:url(img/clouds.jpg?v=1) center/cover;opacity:0;filter:brightness(1.08) saturate(.8);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
   #hero .mist i:first-child{left:-5%}
+  /* more cloud everywhere that is clear, with a soft opening around her face */
+  #hero{--fx:73%;--fy:30%}
+  #hero .mist i.all{left:-4%;right:-4%;width:auto;top:-6%;bottom:-6%;transform:none;background-image:url(img/clouds-puff.jpg?v=1);mix-blend-mode:screen;filter:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 18%,transparent 38%),radial-gradient(ellipse 16% 26% at var(--fx) var(--fy),transparent 60%,#000 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 18%,transparent 38%),radial-gradient(ellipse 16% 26% at var(--fx) var(--fy),transparent 60%,#000 100%);mask-composite:intersect}
+  @media (max-width:900px){#hero{--fx:50%;--fy:24%}#hero .mist i.all{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 12%,transparent 26%),radial-gradient(ellipse 34% 20% at var(--fx) var(--fy),transparent 60%,#000 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 12%,transparent 26%),radial-gradient(ellipse 34% 20% at var(--fx) var(--fy),transparent 60%,#000 100%)}}
   html.st #hero .mist{display:none}
   #hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,33,41,.40) 0%,rgba(0,33,41,0) 46%)}
   #hero .inner{display:flex;flex-direction:column;align-items:flex-start;padding:15vh 32px 0}
@@ -232,7 +238,7 @@
 
 <!-- 01 hero -->
 <section class="slide" id="hero">
-  <div class="frame"><img src="img/hero.jpg?v=5" alt="Concept image: Callie climbing a pale Dolomite rock wall high above Val di Fiemme" fetchpriority="high"><div class="mist" aria-hidden="true"><i></i></div><div class="shade"></div></div>
+  <div class="frame"><img src="img/hero.jpg?v=5" alt="Concept image: Callie climbing a pale Dolomite rock wall high above Val di Fiemme" fetchpriority="high"><div class="mist" aria-hidden="true"><i></i><i class="all"></i></div><div class="shade"></div></div>
   <div class="inner">
     <div class="tag fx"><i></i>A collaboration proposal for Visit Fiemme</div>
     <h1><span class="splitw">Italian style</span><br><span class="it">in the Dolomites.</span></h1>
@@ -411,13 +417,15 @@
     /* on load the picture appears behind cloud that thins straight away (her face is clear in about a second); scrolling clears the rest */
     var open=gsap.timeline({delay:.1});
     open.fromTo('#hero .frame',{opacity:0},{opacity:1,duration:.8,ease:'power1.out'})
-        .fromTo('#hero .mist i',{opacity:.95,xPercent:0},{opacity:.45,duration:1.4,ease:'power2.out'},0)
+        .fromTo('#hero .mist i:first-child',{opacity:.95},{opacity:.45,duration:1.4,ease:'power2.out'},0)
+        .fromTo('#hero .mist i.all',{opacity:.9},{opacity:.6,duration:1.6,ease:'power2.out'},0)
         .fromTo('#hero .mist i:first-child',{xPercent:0},{xPercent:-22,duration:1.4,ease:'power2.out'},0)
         .fromTo('#hero .frame img',{scale:1.1},{scale:1.04,duration:1.8,ease:'power2.out'},0)
         .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},.7)
         .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},.8);
     var part=gsap.timeline({paused:true});
-    part.fromTo('#hero .mist i',{opacity:.45},{opacity:0,ease:'none',duration:1,immediateRender:false})
+    part.fromTo('#hero .mist i:first-child',{opacity:.45},{opacity:0,ease:'none',duration:1,immediateRender:false})
+        .fromTo('#hero .mist i.all',{opacity:.6,scale:1},{opacity:0,scale:1.15,ease:'none',duration:1,immediateRender:false},0)
         .fromTo('#hero .mist i:first-child',{xPercent:-22},{xPercent:-70,ease:'none',duration:1,immediateRender:false},0)
     ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=30%',
       onUpdate:function(st){if(st.progress>0){if(open.progress()<1)open.progress(1);part.progress(st.progress)}else if(open.progress()>=1){part.progress(0)}}});
