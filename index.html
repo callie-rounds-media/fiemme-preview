@@ -430,9 +430,7 @@
         .fromTo('#hero .mist i.all',{opacity:.6,scale:1},{opacity:0,scale:1.15,ease:'none',duration:1,immediateRender:false},0)
         .fromTo('#hero .mist i:first-child',{xPercent:-22},{xPercent:-70,ease:'none',duration:1,immediateRender:false},0)
     ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=100%',
-      onUpdate:function(st){if(open.progress()<1){if(st.progress>0)open.timeScale(2.5);return}clear(st.progress)}});
-    function clear(p){gsap.set('#hero .mist i.all',{opacity:.6*(1-p),scale:1+.15*p});gsap.set('#hero .mist i:first-child',{opacity:.45*(1-p),xPercent:-22-48*p})}
-    open.eventCallback('onComplete',function(){var h=document.getElementById('hero');clear(Math.min(1,Math.max(0,scrollY/h.offsetHeight)))});
+      onUpdate:function(st){var p=st.progress;gsap.set('#hero .mist',{opacity:1-p,xPercent:-25*p,scale:1+.12*p})}});
     if(!phone)gsap.to('#hero .frame img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* statement: settles word by word */
