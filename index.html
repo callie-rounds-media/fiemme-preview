@@ -419,9 +419,9 @@
     /* on load the picture appears behind cloud that thins straight away (her face is clear in about a second); scrolling clears the rest */
     var open=gsap.timeline({delay:.1});
     open.fromTo('#hero .frame',{opacity:0},{opacity:1,duration:.8,ease:'power1.out'})
-        .fromTo('#hero .mist i:first-child',{opacity:.95},{opacity:.45,duration:3.5,ease:'sine.inOut'},1.0)
-        .fromTo('#hero .mist i.all',{opacity:.9},{opacity:.6,duration:3.5,ease:'sine.inOut'},1.0)
-        .fromTo('#hero .mist i:first-child',{xPercent:0},{xPercent:-22,duration:3.5,ease:'sine.inOut'},1.0)
+        .fromTo('#hero .mist i:first-child',{opacity:.95},{opacity:.45,duration:3,ease:'power1.out'},0)
+        .fromTo('#hero .mist i.all',{opacity:.9},{opacity:.6,duration:3,ease:'power1.out'},0)
+        .fromTo('#hero .mist i:first-child',{xPercent:0},{xPercent:-22,duration:3,ease:'power1.out'},0)
         .fromTo('#hero .frame img',{scale:1.1},{scale:1.04,duration:1.8,ease:'power2.out'},0)
         .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},.7)
         .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},.8);
