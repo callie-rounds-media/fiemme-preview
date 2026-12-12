@@ -84,7 +84,12 @@
   /* 01 hero: full screen, their line in the sky */
   #hero{padding:0;align-items:stretch;background:var(--ink)}
   #hero .frame{position:absolute;inset:0;height:auto}
-  #hero .frame img{object-position:70% 35%}
+  #hero .frame img{object-position:70% 25%}
+  /* opening: a bank of mountain cloud on the headline side thins on load and clears as you scroll */
+  #hero .mist{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  #hero .mist i{position:absolute;top:-10%;bottom:-10%;width:62%;background:url(img/clouds.jpg?v=1) center/cover;opacity:0;filter:brightness(1.08) saturate(.8);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+  #hero .mist i:first-child{left:-5%}
+  html.st #hero .mist{display:none}
   #hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,33,41,.40) 0%,rgba(0,33,41,0) 46%)}
   #hero .inner{display:flex;flex-direction:column;align-items:flex-start;padding:15vh 32px 0}
   /* she stands on the right of the picture, so the line keeps to the left edge at every width */
@@ -155,7 +160,7 @@
     /* hero on a phone: picture on top, their line on the band below, as on the other photo slides */
     #hero{display:block;min-height:0}
     #hero .frame{position:relative;inset:auto;height:62vh;height:62svh}
-    #hero .frame img{object-position:90% 50%}
+    #hero .frame img{object-position:74% 40%}
     #hero .inner{padding:26px 32px 56px}
     #hero h1{text-shadow:none}
     .tag{backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-color:var(--faint)}
@@ -220,9 +225,6 @@
   /* full pictures at every width: frame follows the 3:2 render, never crops it (Callie, 11 Dec) */
   .shot .frame{height:min(66.667vw,88vh)!important;height:min(66.667vw,88svh)!important}
   html.st .shot .frame{height:min(66.667vw,88svh)!important}
-  #bridge{min-height:0;padding:110px 32px 40px}
-  @media (max-width:600px){#bridge{padding:72px 16px 24px}}
-  html.st #bridge{height:auto!important}
 </style>
 </head>
 <body>
@@ -230,7 +232,7 @@
 
 <!-- 01 hero -->
 <section class="slide" id="hero">
-  <div class="frame"><img src="img/hero.jpg?v=3" alt="Concept image: Callie climbing a pale Dolomite rock wall high above Val di Fiemme" fetchpriority="high"><div class="shade"></div></div>
+  <div class="frame"><img src="img/hero.jpg?v=5" alt="Concept image: Callie climbing a pale Dolomite rock wall high above Val di Fiemme" fetchpriority="high"><div class="mist" aria-hidden="true"><i></i></div><div class="shade"></div></div>
   <div class="inner">
     <div class="tag fx"><i></i>A collaboration proposal for Visit Fiemme</div>
     <h1><span class="splitw">Italian style</span><br><span class="it">in the Dolomites.</span></h1>
@@ -270,7 +272,7 @@
     <div>
       <div class="eyebrow r">How we work</div>
       <h2 class="r d1">We come <span class="it">with a team.</span></h2>
-      <p class="line r d2">I work with a team of filmmakers and aerial camera flyers, and a network of athletes and creators, so you get a produced film of your valley as well as my audience.</p>
+      <p class="line r d2">I work with a team of filmmakers and aerial camera flyers, and a network of athletes and creators, so you get a produced film of your valley as well as my audience. I'd love to bring the same approach to Val di Fiemme.</p>
     </div>
     <div class="r d2">
       <div class="video"><video src="video/jordan.mp4" poster="video/jordan-poster.jpg" controls playsinline preload="metadata" controlslist="nodownload" title="Past work for the Tourism Board of Jordan"></video></div>
@@ -280,13 +282,6 @@
 </section>
 
 <!-- 05 to 07 three ideas -->
-<section class="slide" id="bridge">
-  <div class="inner">
-    <div class="eyebrow r">The ideas</div>
-    <h2 class="r d1">Now, <span class="it">Val di Fiemme.</span></h2>
-    <p class="line r d2">I'd love to bring that same approach to Val di Fiemme and showcase it in a way your audience hasn't seen before.</p>
-  </div>
-</section>
 
 <section class="slide shot" id="c1">
   <div class="words">
@@ -294,7 +289,7 @@
     <h2 class="r d1">The <span class="it">white water.</span></h2>
     <p class="line r d2">Rafting and kayaking down the rapids of the river that runs through the valley, filmed by our team from the water, the banks and the air.</p>
   </div>
-  <div class="frame"><img src="img/c1.jpg" alt="Concept image: Callie kayaking through white water on a mountain river, with spruce forest and a Dolomite peak behind" loading="lazy"><div class="cover"></div></div>
+  <div class="frame"><img src="img/c1.jpg?v=5" alt="Concept image: Callie kayaking through white water on a mountain river, with spruce forest and a Dolomite peak behind" loading="lazy"><div class="cover"></div></div>
 </section>
 
 <section class="slide shot" id="c2">
@@ -413,12 +408,20 @@
     var phone=matchMedia('(max-width: 900px)').matches;
 
     /* hero: the picture opens out of a single Dolomite peak, like the triangles in their own logo */
-    var open=gsap.timeline({delay:.15});
-    open.fromTo('#hero .frame',{clipPath:phone?'polygon(50% 26%, 50% 26%, 74% 74%, 26% 74%)':'polygon(50% 24%, 50% 24%, 62% 76%, 38% 76%)'},{keyframes:[{clipPath:'polygon(50% 0%, 50% 0%, 100% 100%, 0% 100%)',duration:.9,ease:'power2.inOut'},{clipPath:'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',duration:1,ease:'power3.inOut'}]})
-        .fromTo('#hero .frame img',{scale:1.18},{scale:1.03,duration:2.4,ease:'power2.out'},0)
-        .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},1.1)
-        .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},1.2);
-    if(!phone)gsap.to('#hero .frame',{yPercent:8,opacity:.4,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+    /* on load the picture appears behind cloud that thins straight away (her face is clear in about a second); scrolling clears the rest */
+    var open=gsap.timeline({delay:.1});
+    open.fromTo('#hero .frame',{opacity:0},{opacity:1,duration:.8,ease:'power1.out'})
+        .fromTo('#hero .mist i',{opacity:.95,xPercent:0},{opacity:.45,duration:1.4,ease:'power2.out'},0)
+        .fromTo('#hero .mist i:first-child',{xPercent:0},{xPercent:-22,duration:1.4,ease:'power2.out'},0)
+        .fromTo('#hero .frame img',{scale:1.1},{scale:1.04,duration:1.8,ease:'power2.out'},0)
+        .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},.7)
+        .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},.8);
+    var part=gsap.timeline({paused:true});
+    part.fromTo('#hero .mist i',{opacity:.45},{opacity:0,ease:'none',duration:1,immediateRender:false})
+        .fromTo('#hero .mist i:first-child',{xPercent:-22},{xPercent:-70,ease:'none',duration:1,immediateRender:false},0)
+    ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=30%',
+      onUpdate:function(st){if(st.progress>0){if(open.progress()<1)open.progress(1);part.progress(st.progress)}else if(open.progress()>=1){part.progress(0)}}});
+    if(!phone)gsap.to('#hero .frame img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* statement: settles word by word */
     gsap.fromTo('#say h2 .wd, #say h2 .it',{y:phone?-10:-24,opacity:0},{y:0,opacity:1,stagger:.08,ease:'power2.out',duration:.35,scrollTrigger:{trigger:'#say',start:'top 80%',end:'top 12%',scrub:.6}});
